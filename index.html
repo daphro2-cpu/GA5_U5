@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unit 3 – Stumbling upon the Past | Vocabulary Practice</title>
+  <style>
+    :root{
+      --bg1:#06142a;
+      --bg2:#0b2a4a;
+      --card:#0f1f3b;
+      --card2:#0c1a32;
+      --stroke:rgba(255,255,255,.10);
+      --text:#e9f0ff;
+      --muted:rgba(233,240,255,.72);
+      --accent:#42d3ff;
+      --good:#43f18a;
+      --bad:#ff6b6b;
+      --btn:#142b52;
+      --btnHover:#18335f;
+      --pill:rgba(255,255,255,.08);
+      --shadow: 0 18px 50px rgba(0,0,0,.45);
+      --radius:22px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: "Century Gothic", "Tw Cen MT", "Trebuchet MS", Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% 10%, rgba(66,211,255,.18), transparent 55%),
+        radial-gradient(900px 600px at 85% 15%, rgba(124,92,255,.18), transparent 55%),
+        radial-gradient(900px 700px at 50% 110%, rgba(255,199,66,.10), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:22px;
+    }
+
+    .wrap{
+      width:min(1100px, 96vw);
+    }
+
+    .topbar{
+      background: rgba(255,255,255,.05);
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      padding:16px 18px;
+      display:flex;
+      gap:14px;
+      align-items:center;
+      justify-content:space-between;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+
+    .logo{
+      width:54px;
+      height:54px;
+      border-radius:14px;
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--stroke);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      flex: 0 0 auto;
+    }
+    .logo img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      padding:8px;
+    }
+
+    .titleblock h1{
+      margin:0;
+      font-size: clamp(20px, 2.4vw, 30px);
+      letter-spacing:.2px;
+    }
+    .titleblock .sub{
+      margin-top:4px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .stats{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .pill{
+      background: var(--pill);
+      border:1px solid var(--stroke);
+      border-radius: 999px;
+      padding:10px 12px;
+      font-size:14px;
+      color:var(--muted);
+      white-space:nowrap;
+    }
+    .pill strong{color:var(--text)}
+
+    .grid{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns: 1.8fr 1fr;
+      gap:16px;
+    }
+
+    @media (max-width: 900px){
+      .grid{grid-template-columns: 1fr}
+    }
+
+    .card{
+      background: rgba(15,31,59,.76);
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .cardHeader{
+      padding:18px 18px 12px;
+      border-bottom:1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0));
+    }
+
+    .cardHeader .kicker{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .sectionLabel{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius: 999px;
+      background: rgba(66,211,255,.10);
+      border: 1px solid rgba(66,211,255,.24);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing:.2px;
+    }
+
+    .qMeta{
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .qText{
+      padding: 16px 18px 6px;
+      font-size: 18px;
+      line-height: 1.45;
+      white-space: normal; /* avoid showing "\n" */
+    }
+    .qText .prompt{
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: .9px;
+    }
+    .qText .main{
+      font-size: 18px;
+    }
+
+    .options{
+      padding: 10px 18px 16px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+
+    @media (max-width: 560px){
+      .options{grid-template-columns: 1fr}
+    }
+
+    .optBtn{
+      text-align:left;
+      padding: 14px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      color: var(--text);
+      font-size: 16px;
+      cursor:pointer;
+      transition: transform .08s ease, background .08s ease, border-color .08s ease;
+    }
+    .optBtn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.085);
+      border-color: rgba(255,255,255,.18);
+    }
+    .optBtn:disabled{
+      cursor: default;
+      opacity: .75;
+      transform:none;
+    }
+
+    .feedback{
+      padding: 0 18px 12px;
+      min-height: 44px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .feedback.good{color: var(--good)}
+    .feedback.bad{color: var(--bad)}
+
+    .controls{
+      padding: 0 18px 18px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .leftControls{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .btn{
+      border:1px solid rgba(255,255,255,.14);
+      background: var(--btn);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-size: 14px;
+      transition: background .1s ease, transform .08s ease;
+    }
+    .btn:hover{background: var(--btnHover)}
+    .btn:active{transform: translateY(1px)}
+    .btn.primary{
+      border-color: rgba(66,211,255,.35);
+      background: rgba(66,211,255,.14);
+    }
+    .btn.primary:hover{background: rgba(66,211,255,.20)}
+    .btn:disabled{
+      opacity:.55;
+      cursor: default;
+      transform:none;
+    }
+
+    .hintBox{
+      margin-top:10px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.10);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .side{
+      padding:18px;
+    }
+    .side h3{
+      margin:0 0 10px;
+      font-size: 18px;
+    }
+    .side .small{
+      color: var(--muted);
+      font-size: 14px;
+      line-height:1.45;
+      margin-bottom: 12px;
+    }
+
+    .listBox{
+      background: rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 16px;
+      padding: 12px 12px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+      max-height: 260px;
+      overflow:auto;
+    }
+
+    .divider{
+      height:1px;
+      background: rgba(255,255,255,.10);
+      margin: 14px 0;
+    }
+
+    .finalBox{
+      padding: 16px 18px 18px;
+    }
+    .finalBox ul{
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--text);
+    }
+    .finalBox li{
+      margin: 6px 0;
+    }
+    .tag{
+      display:inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      font-size: 12px;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" title="Logo">
+          <!-- Put your logo file in the SAME folder as this HTML and name it: logo.png -->
+          <!-- If your file is .jpg or .svg, change the filename below to match exactly. -->
+          <img src="logo.png" alt="GA Logo" />
+        </div>
+        <div class="titleblock">
+          <h1>Unit 3 – Stumbling upon the Past</h1>
+          <div class="sub">Vocabulary Practice · Meaning first, then Usage · Review Mode</div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="pill">Progress: <strong id="progress">1/20</strong></div>
+        <div class="pill">Score: <strong id="score">0</strong></div>
+        <div class="pill">Mode: <strong id="mode">Main</strong></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- MAIN CARD -->
+      <div class="card">
+        <div class="cardHeader">
+          <div class="kicker">
+            <div class="sectionLabel" id="sectionLabel">Part: Meaning</div>
+            <div class="qMeta" id="qMeta">Question 1 of 20</div>
+          </div>
+          <div class="hintBox" id="instructions">
+            How to play:
+            <ul style="margin:8px 0 0; padding-left:18px;">
+              <li>Click an answer.</li>
+              <li>If wrong, read the clue and try again.</li>
+              <li>Click <strong>Next</strong> only when you understand.</li>
+              <li>At the end, you will review the questions you missed.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="qText">
+          <div class="prompt" id="promptLine">Meaning</div>
+          <div class="main" id="questionText"></div>
+        </div>
+
+        <div class="options" id="options"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+        <div class="controls">
+          <div class="leftControls">
+            <button class="btn" id="restartBtn">Restart</button>
+            <button class="btn" id="showHintBtn">Hint</button>
+          </div>
+          <button class="btn primary" id="nextBtn" disabled>Next</button>
+        </div>
+      </div>
+
+      <!-- SIDE CARD -->
+      <div class="card">
+        <div class="side">
+          <h3>Quick Info <span class="tag">Unit 3</span></h3>
+          <div class="small">
+            Focus words for this reading. Use the list to self-check after you answer.
+          </div>
+
+          <div class="listBox" id="wordList">
+            <strong>Nouns / Science:</strong><br/>
+            ash · dinosaur · layers · paleontologist · pastime · ravine · sedimentary rock · skull<br/><br/>
+            <strong>Verbs:</strong><br/>
+            discover · examine · excavate · determine · tripped<br/><br/>
+            <strong>Other:</strong><br/>
+            dream · favorite
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="small">
+            Teacher note: This quiz is set to <strong>Meaning first</strong>, then <strong>Usage</strong> (sentence choice).
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ------------------------------------------------------------
+    // Question bank (20 total): 15 Meaning + 5 Usage
+    // ------------------------------------------------------------
+
+    const questions = [
+      // =======================
+      // PART A: MEANING (15)
+      // =======================
+      {
+        section: "Meaning",
+        word: "paleontologist",
+        prompt: "Which word means:",
+        text: "A scientist who studies fossils and ancient life on Earth?",
+        options: ["paleontologist","pastime","dinosaur","dream"],
+        answer: 0,
+        hint: "This person studies fossils and bones."
+      },
+      {
+        section: "Meaning",
+        word: "dinosaur",
+        prompt: "Which word means:",
+        text: "An extinct animal that lived millions of years ago, often very large?",
+        options: ["dinosaur","skull","ravine","ash"],
+        answer: 0,
+        hint: "T. rex and Triceratops are examples."
+      },
+      {
+        section: "Meaning",
+        word: "skull",
+        prompt: "Which word means:",
+        text: "The bone structure of a head that protects the brain?",
+        options: ["skull","layers","ash","dream"],
+        answer: 0,
+        hint: "It is the hard part of your head."
+      },
+      {
+        section: "Meaning",
+        word: "ravine",
+        prompt: "Which word means:",
+        text: "A deep, narrow valley or cut in the ground (often hard to climb out of)?",
+        options: ["ravine","layers","pastime","dinosaur"],
+        answer: 0,
+        hint: "It is like a small canyon."
+      },
+      {
+        section: "Meaning",
+        word: "examine",
+        prompt: "Which word means:",
+        text: "To look at something carefully to learn about it?",
+        options: ["examine","discover","dream","favorite"],
+        answer: 0,
+        hint: "You do this when you check details closely."
+      },
+      {
+        section: "Meaning",
+        word: "discover",
+        prompt: "Which word means:",
+        text: "To find something for the first time (or find something that was hidden)?",
+        options: ["discover","excavate","determine","layers"],
+        answer: 0,
+        hint: "You might do this when you find a new bone or object."
+      },
+      {
+        section: "Meaning",
+        word: "excavate",
+        prompt: "Which word means:",
+        text: "To dig in the ground to find or remove something (like bones)?",
+        options: ["excavate","examine","favorite","ash"],
+        answer: 0,
+        hint: "Archaeologists and paleontologists do this."
+      },
+      {
+        section: "Meaning",
+        word: "layers",
+        prompt: "Which word means:",
+        text: "Levels of material on top of each other (one above another)?",
+        options: ["layers","skull","ravine","dream"],
+        answer: 0,
+        hint: "Think: a cake has multiple levels."
+      },
+      {
+        section: "Meaning",
+        word: "ash",
+        prompt: "Which word means:",
+        text: "Soft gray powder left after something burns (like wood or volcano material)?",
+        options: ["ash","sedimentary rock","pastime","favorite"],
+        answer: 0,
+        hint: "You might see this after a fire."
+      },
+      {
+        section: "Meaning",
+        word: "sedimentary rock",
+        prompt: "Which word means:",
+        text: "Rock made in layers over time, often from sand or mud that becomes hard?",
+        options: ["sedimentary rock","ash","ravine","dinosaur"],
+        answer: 0,
+        hint: "This rock is formed in layers."
+      },
+      {
+        section: "Meaning",
+        word: "pastime",
+        prompt: "Which word means:",
+        text: "An activity you do for fun in your free time?",
+        options: ["pastime","determine","excavate","layers"],
+        answer: 0,
+        hint: "A hobby is a kind of this."
+      },
+      {
+        section: "Meaning",
+        word: "favorite",
+        prompt: "Which word means:",
+        text: "The one you like best?",
+        options: ["favorite","dream","discover","ash"],
+        answer: 0,
+        hint: "Your top choice."
+      },
+      {
+        section: "Meaning",
+        word: "dream",
+        prompt: "Which word means:",
+        text: "A strong hope or goal for the future (not just sleeping dreams)?",
+        options: ["dream","layers","skull","ravine"],
+        answer: 0,
+        hint: "It can mean a big goal you want to achieve."
+      },
+      {
+        section: "Meaning",
+        word: "tripped",
+        prompt: "Which word means:",
+        text: "Lost your balance because your foot hit something, and you almost fell (or fell)?",
+        options: ["tripped","examined","excavated","determined"],
+        answer: 0,
+        hint: "You might do this on a rock or step."
+      },
+      {
+        section: "Meaning",
+        word: "determine",
+        prompt: "Which word means:",
+        text: "To find out an answer by checking facts or evidence?",
+        options: ["determine","discover","favorite","pastime"],
+        answer: 0,
+        hint: "Scientists do this when they figure out age or cause."
+      },
+
+      // =======================
+      // PART B: USAGE (5)
+      // =======================
+      {
+        section: "Usage",
+        word: "ravine",
+        prompt: "Choose the best word:",
+        text: "Javier ran down into a ________ to get the kite.",
+        options: ["ravine","skull","ash","dream"],
+        answer: 0,
+        hint: "It is a deep cut in the ground."
+      },
+      {
+        section: "Usage",
+        word: "examine",
+        prompt: "Choose the best word:",
+        text: "The scientist will ________ the bone carefully before moving it.",
+        options: ["examine","pastime","favorite","layers"],
+        answer: 0,
+        hint: "This verb means 'look closely'."
+      },
+      {
+        section: "Usage",
+        word: "excavate",
+        prompt: "Choose the best word:",
+        text: "The team will ________ the area around the bone to find more pieces.",
+        options: ["excavate","discover","dream","ash"],
+        answer: 0,
+        hint: "This verb means 'dig to find'."
+      },
+      {
+        section: "Usage",
+        word: "layers",
+        prompt: "Choose the best word:",
+        text: "The bone was under different ________ of rock and soil.",
+        options: ["layers","skulls","pastimes","favorites"],
+        answer: 0,
+        hint: "One level on top of another."
+      },
+      {
+        section: "Usage",
+        word: "determine",
+        prompt: "Choose the best word:",
+        text: "Scientists can ________ how old a fossil is by studying the rock.",
+        options: ["determine","trip","dream","discover"],
+        answer: 0,
+        hint: "This verb means 'find out'."
+      }
+    ];
+
+    // Ensure Meaning first, then Usage (even if edited later)
+    const orderedQuestions = [
+      ...questions.filter(q => q.section === "Meaning"),
+      ...questions.filter(q => q.section === "Usage")
+    ];
+
+    // ------------------------------------------------------------
+    // State
+    // ------------------------------------------------------------
+    let index = 0;
+    let score = 0;
+    let allowNext = false;
+
+    let wrongIndexes = [];
+    let inReview = false;
+    let reviewPos = 0;
+
+    // ------------------------------------------------------------
+    // Elements
+    // ------------------------------------------------------------
+    const progressEl = document.getElementById("progress");
+    const scoreEl = document.getElementById("score");
+    const modeEl = document.getElementById("mode");
+
+    const sectionLabelEl = document.getElementById("sectionLabel");
+    const qMetaEl = document.getElementById("qMeta");
+
+    const promptLineEl = document.getElementById("promptLine");
+    const questionTextEl = document.getElementById("questionText");
+
+    const optionsEl = document.getElementById("options");
+    const feedbackEl = document.getElementById("feedback");
+
+    const nextBtn = document.getElementById("nextBtn");
+    const restartBtn = document.getElementById("restartBtn");
+    const showHintBtn = document.getElementById("showHintBtn");
+
+    // ------------------------------------------------------------
+    // Helpers
+    // ------------------------------------------------------------
+    function currentQuestion() {
+      if (!inReview) return orderedQuestions[index];
+      return orderedQuestions[wrongIndexes[reviewPos]];
+    }
+
+    function setTopStats() {
+      const total = orderedQuestions.length;
+
+      let shownIndex = inReview ? (reviewPos + 1) : (index + 1);
+      let shownTotal = inReview ? wrongIndexes.length : total;
+
+      progressEl.textContent = `${shownIndex}/${shownTotal}`;
+      scoreEl.textContent = score;
+      modeEl.textContent = inReview ? "Review" : "Main";
+    }
+
+    function render() {
+      const q = currentQuestion();
+
+      // Labels
+      sectionLabelEl.textContent = `Part: ${q.section}`;
+      promptLineEl.textContent = q.section;
+
+      // Meta line
+      if (!inReview) {
+        qMetaEl.textContent = `Question ${index + 1} of ${orderedQuestions.length}`;
+      } else {
+        qMetaEl.textContent = `Review ${reviewPos + 1} of ${wrongIndexes.length}`;
+      }
+
+      // Question (no "\n" text artifacts)
+      questionTextEl.innerHTML = `
+        <div class="prompt">${escapeHtml(q.prompt)}</div>
+        <div class="main">${escapeHtml(q.text)}</div>
+      `;
+
+      // Options
+      optionsEl.innerHTML = "";
+      q.options.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.className = "optBtn";
+        b.textContent = opt;
+        b.onclick = () => choose(i);
+        optionsEl.appendChild(b);
+      });
+
+      // Feedback
+      feedbackEl.className = "feedback";
+      feedbackEl.textContent = "";
+      allowNext = false;
+      nextBtn.disabled = true;
+
+      setTopStats();
+    }
+
+    function disableOptions(disabled) {
+      const btns = optionsEl.querySelectorAll("button");
+      btns.forEach(b => b.disabled = disabled);
+    }
+
+    function choose(selected) {
+      const q = currentQuestion();
+
+      // In this design: wrong answer => clue + try again (DO NOT reveal answer immediately)
+      if (selected === q.answer) {
+        disableOptions(true);
+
+        if (!inReview) score += 1;
+
+        feedbackEl.className = "feedback good";
+        feedbackEl.textContent = "Correct. Good work.";
+
+        allowNext = true;
+        nextBtn.disabled = false;
+        setTopStats();
+      } else {
+        feedbackEl.className = "feedback bad";
+        feedbackEl.textContent = `Not quite. Clue: ${q.hint}`;
+
+        // Track wrong in main mode only
+        if (!inReview) {
+          const realIndex = index; // current index in orderedQuestions
+          if (!wrongIndexes.includes(realIndex)) wrongIndexes.push(realIndex);
+        }
+      }
+    }
+
+    function next() {
+      if (!allowNext) return;
+
+      if (!inReview) {
+        index += 1;
+
+        if (index < orderedQuestions.length) {
+          render();
+          return;
+        }
+
+        // End of main: go to review if needed
+        if (wrongIndexes.length > 0) {
+          inReview = true;
+          reviewPos = 0;
+
+          // Reset "allowNext" so they must answer correctly in review too
+          render();
+          return;
+        }
+
+        // If perfect: final screen
+        finalScreen();
+      } else {
+        reviewPos += 1;
+
+        if (reviewPos < wrongIndexes.length) {
+          render();
+          return;
+        }
+
+        finalScreen();
+      }
+    }
+
+    function finalScreen() {
+      disableOptions(true);
+      sectionLabelEl.textContent = "Finished";
+      qMetaEl.textContent = "All done";
+
+      const total = orderedQuestions.length;
+
+      // Build study list
+      const missedWords = wrongIndexes.map(i => orderedQuestions[i].word);
+      const uniqueMissed = [...new Set(missedWords)];
+
+      let html = `You finished the practice.<br><br>
+        <strong>Your score:</strong> ${score} / ${total}.`;
+
+      if (uniqueMissed.length > 0) {
+        html += `<br><br><strong>Words to review:</strong><ul>`;
+        uniqueMissed.forEach(w => html += `<li>${escapeHtml(w)}</li>`);
+        html += `</ul>`;
+      } else {
+        html += `<br><br><strong>Excellent.</strong> You got everything correct.`;
+      }
+
+      questionTextEl.innerHTML = `<div class="main">${html}</div>`;
+      promptLineEl.textContent = "Summary";
+
+      feedbackEl.className = "feedback";
+      feedbackEl.textContent = "";
+
+      nextBtn.disabled = true;
+      allowNext = false;
+
+      setTopStats();
+    }
+
+    function restart() {
+      index = 0;
+      score = 0;
+      allowNext = false;
+
+      wrongIndexes = [];
+      inReview = false;
+      reviewPos = 0;
+
+      render();
+    }
+
+    function showHint() {
+      const q = currentQuestion();
+      feedbackEl.className = "feedback";
+      feedbackEl.textContent = `Hint: ${q.hint}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    // ------------------------------------------------------------
+    // Events
+    // ------------------------------------------------------------
+    nextBtn.addEventListener("click", next);
+    restartBtn.addEventListener("click", restart);
+    showHintBtn.addEventListener("click", showHint);
+
+    // Start
+    render();
+  </script>
+</body>
+</html>
